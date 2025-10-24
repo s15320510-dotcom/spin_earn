@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Test - Spin & Earn</title>
+    <link rel="stylesheet" href="professional_style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-container">
+            <h2>JavaScript Test</h2>
+            <div id="js-status" class="alert alert-info">Checking JavaScript...</div>
+            
+            <form id="testForm">
+                <div class="form-group">
+                    <label for="test_input">Test Input</label>
+                    <input type="text" id="test_input" name="test_input" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Submit Form</button>
+            </form>
+            
+            <div id="result" style="margin-top: 20px;"></div>
+        </div>
+    </div>
+    
+    <script>
+        // Check if JavaScript is working
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('js-status').innerHTML = 'JavaScript is working!';
+            document.getElementById('js-status').className = 'alert alert-success';
+        });
+        
+        // Test form submission
+        document.getElementById('testForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('result').innerHTML = '<div class="alert alert-success">Form submission intercepted by JavaScript! This means JavaScript is working correctly.</div>';
+            
+            // Log form data
+            const formData = new FormData(this);
+            console.log('Form data captured:');
+            for (let [key, value] of formData.entries()) {
+                console.log(key, value);
+            }
+        });
+        
+        // Test button click
+        document.querySelector('.btn').addEventListener('click', function() {
+            console.log('Button clicked!');
+        });
+    </script>
+</body>
+</html>

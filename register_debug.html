@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Registration - Spin & Earn</title>
+    <link rel="stylesheet" href="professional_style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-container">
+            <h2>Debug Registration Form</h2>
+            
+            <div id="message"></div>
+            
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirm_password">Confirm Password</label>
+                    <input type="password" id="confirm_password" name="confirm_password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="referral_code">Referral Code (Optional)</label>
+                    <input type="text" id="referral_code" name="referral_code">
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Debug Register</button>
+            </form>
+            
+            <p class="text-center">
+                <a href="register.php">Normal Registration</a> | 
+                <a href="login.php">Login</a>
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show loading message
+            document.getElementById('message').innerHTML = '<div class="alert alert-info">Processing registration...</div>';
+            
+            // Get form data
+            const formData = new FormData(this);
+            
+            // Log form data for debugging
+            console.log('Form data:');
+            for (let [key, value] of formData.entries()) {
+                console.log(key, value);
+            }
+            
+            // Submit form via fetch API
+            fetch('register.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                console.log('Response status:', response.status);
+                return response.text();
+            })
+            .then(data => {
+                console.log('Response data:', data);
+                document.getElementById('message').innerHTML = '<div class="alert alert-success">Form submitted successfully! Check the console for details.</div>';
+                
+                // Display response in a new window for debugging
+                const newWindow = window.open('', '_blank');
+                newWindow.document.write('<pre>' + data + '</pre>');
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                document.getElementById('message').innerHTML = '<div class="alert alert-error">An error occurred: ' + error.message + '</div>';
+            });
+        });
+    </script>
+</body>
+</html>
